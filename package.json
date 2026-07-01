@@ -1,0 +1,34 @@
+{
+  "name": "generator-chmm",
+  "version": "0.4.0",
+  "description": "Yeoman generator (chmm): choose DB-only (VO+Mapper+XML) or Full API (DTO/Controller/Service) from a single table; introspect Db2; show logo on start; provide 'chmm' global command",
+  "keywords": [
+    "yeoman-generator",
+    "spring-boot",
+    "mybatis",
+    "db2",
+    "crud",
+    "api",
+    "codegen",
+    "chmm"
+  ],
+  "license": "MIT",
+  "main": "generators/app/index.js",
+  "files": [
+    "generators",
+    "bin",
+    "logo.txt"
+  ],
+  "bin": {
+    "chmm": "./bin/cli.js"
+  },
+  "preferGlobal": true,
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "ejs": "^3.1.9",
+    "ibm_db": "^3.3.0",
+    "yeoman-generator": "^5.10.0"
+  }
+}
