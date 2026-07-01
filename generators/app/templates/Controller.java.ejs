@@ -1,0 +1,35 @@
+package <%= packageName %>.api;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+import <%= packageName %>.domain.<%= domainName %>VO;
+import <%= packageName %>.service.<%= domainName %>Service;
+
+@RestController
+@RequestMapping("/api/<%= domainName %>")
+public class <%= domainName %>Controller {
+  private final <%= domainName %>Service service;
+  public <%= domainName %>Controller(<%= domainName %>Service service) { this.service = service; }
+
+  @GetMapping("/{id}")
+  public <%= domainName %>VO get(@PathVariable String id) {
+    <%= domainName %>VO key = new <%= domainName %>VO();
+    // 단일 키인 경우 id를 해당 키 프로퍼티에 수동 매핑 필요 (템플릿 생성 후 필드명에 맞게 보정)
+    // key.setId(id);
+    return service.get(key);
+  }
+
+  @GetMapping("/list")
+  public List<<%= domainName %>VO> list(<%= domainName %>VO filter) { return service.list(filter); }
+
+  @PostMapping("/create")
+  @ResponseStatus(HttpStatus.CREATED)
+  public int create(@RequestBody <%= domainName %>VO body) { return service.create(body); }
+
+  @PostMapping("/update")
+  public int update(@RequestBody <%= domainName %>VO body) { return service.update(body); }
+
+  @PostMapping("/delete")
+  public int delete(@RequestBody <%= domainName %>VO body) { return service.delete(body); }
+}

@@ -1,0 +1,22 @@
+package <%= packageName %>.service;
+
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import <%= packageName %>.domain.<%= domainName %>VO;
+import <%= packageName %>.domain.<%= domainName %>Mapper;
+
+@Service
+@Transactional
+public class <%= domainName %>ServiceImpl implements <%= domainName %>Service {
+  private final <%= domainName %>Mapper mapper;
+  public <%= domainName %>ServiceImpl(<%= domainName %>Mapper mapper) { this.mapper = mapper; }
+
+  @Transactional(readOnly = true)
+  public <%= domainName %>VO get(<%= domainName %>VO key) { return mapper.selectOne(key); }
+  @Transactional(readOnly = true)
+  public List<<%= domainName %>VO> list(<%= domainName %>VO filter) { return mapper.selectList(filter); }
+  public int create(<%= domainName %>VO vo) { return mapper.insert(vo); }
+  public int update(<%= domainName %>VO vo) { return mapper.updateByPk(vo); }
+  public int delete(<%= domainName %>VO vo) { return mapper.deleteByPk(vo); }
+}

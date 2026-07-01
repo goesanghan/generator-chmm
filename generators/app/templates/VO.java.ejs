@@ -1,0 +1,14 @@
+package <%= packageName %>.domain;
+
+<%_ if (imports && imports.length) { imports.forEach(i => { _%>
+import <%= i %>;
+<%_ }) } _%>
+import lombok.*;
+
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor @Builder
+public class <%= domainName %>VO {
+<%_ fields.forEach(f => { _%>
+  private <%= f.javaType %> <%= f.prop %>;
+<%_ }) _%>
+}

@@ -1,0 +1,12 @@
+package <%= packageName %>.service;
+
+import java.util.List;
+import <%= packageName %>.domain.<%= domainName %>VO;
+
+public interface <%= domainName %>Service {
+  <%= domainName %>VO get(<%= domainName %>VO key);
+  List<<%= domainName %>VO> list(<%= domainName %>VO filter);
+  int create(<%= domainName %>VO vo);
+  int update(<%= domainName %>VO vo);
+  int delete(<%= domainName %>VO vo);
+}

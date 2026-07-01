@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="<%= packageName %>.domain.<%= domainName %>Mapper">
+  <resultMap id="BaseResultMap" type="<%= packageName %>.domain.<%= domainName %>VO">
+<%_ fields.forEach(f => { _%>
+    <result column="<%= f.colname %>" property="<%= f.prop %>" />
+<%_ }) _%>
+  </resultMap>
+  <sql id="Base_Columns">
+    <%- fields.map(f => f.colname).join(', ') %>
+  </sql>
+  <select id="selectOne" parameterType="<%= packageName %>.domain.<%= domainName %>VO" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Columns"/>
+      FROM <%= schema %>.<%= table %>
+    <where>
+<%_ pkFields.forEach(f => { _%>
+      <if test="<%= f.prop %> != null">AND <%= f.colname %> = #{<%= f.prop %>}</if>
+<%_ }) _%>
+    </where>
+    FETCH FIRST 1 ROWS ONLY
+  </select>
+  <select id="selectList" parameterType="<%= packageName %>.domain.<%= domainName %>VO" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Columns"/>
+      FROM <%= schema %>.<%= table %>
+    <where>
+<%_ fields.forEach(f => { _%>
+      <if test="<%= f.prop %> != null">AND <%= f.colname %> = #{<%= f.prop %>}</if>
+<%_ }) _%>
+    </where>
+  </select>
+  <insert id="insert" parameterType="<%= packageName %>.domain.<%= domainName %>VO">
+    INSERT INTO <%= schema %>.<%= table %>(<%- fields.map(f=>f.colname).join(', ') %>)
+    VALUES(<%- fields.map(f=> `#{${f.prop}}`).join(', ') %>)
+  </insert>
+  <update id="updateByPk" parameterType="<%= packageName %>.domain.<%= domainName %>VO">
+    UPDATE <%= schema %>.<%= table %>
+    <set>
+<%_ fields.filter(f=>!f.isPk).forEach(f => { _%>
+      <if test="<%= f.prop %> != null"><%= f.colname %> = #{<%= f.prop %>},</if>
+<%_ }) _%>
+    </set>
+    <where>
+<%_ pkFields.forEach(f => { _%>
+      <if test="<%= f.prop %> != null">AND <%= f.colname %> = #{<%= f.prop %>}</if>
+<%_ }) _%>
+    </where>
+  </update>
+  <delete id="deleteByPk" parameterType="<%= packageName %>.domain.<%= domainName %>VO">
+    DELETE FROM <%= schema %>.<%= table %>
+    <where>
+<%_ pkFields.forEach(f => { _%>
+      <if test="<%= f.prop %> != null">AND <%= f.colname %> = #{<%= f.prop %>}</if>
+<%_ }) _%>
+    </where>
+  </delete>
+</mapper>

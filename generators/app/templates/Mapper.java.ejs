@@ -1,0 +1,13 @@
+package <%= packageName %>.domain;
+
+import org.apache.ibatis.annotations.Mapper;
+import java.util.List;
+
+@Mapper
+public interface <%= domainName %>Mapper {
+  <%= domainName %>VO selectOne(<%= domainName %>VO key);
+  List<<%= domainName %>VO> selectList(<%= domainName %>VO filter);
+  int insert(<%= domainName %>VO vo);
+  int updateByPk(<%= domainName %>VO vo);
+  int deleteByPk(<%= domainName %>VO vo);
+}
